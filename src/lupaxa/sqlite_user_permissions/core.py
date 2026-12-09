@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import sqlite3
-from sqlite3 import Connection, Cursor
 
 SQLITE_NO_ROLES_MESSAGE = "SQLite does not support user roles or privileges."
 
@@ -37,8 +36,8 @@ class SQLiteUserPermissionsFetcher:
     def __init__(self, *, database: str, output: str | None = None) -> None:
         self.database = database
         self.output = output
-        self.dbh: Connection | None = None
-        self.cursor: Cursor | None = None
+        self.dbh: sqlite3.Connection | None = None
+        self.cursor: sqlite3.Cursor | None = None
 
     def connect_to_database(self) -> None:
         """Open the SQLite database file."""
